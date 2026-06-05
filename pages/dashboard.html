@@ -1,0 +1,59 @@
+<section class="space-y-6">
+  <div class="rounded-3xl border border-slate-200 bg-gradient-to-br from-blue-600 via-indigo-600 to-slate-900 p-6 text-white shadow-soft md:p-8">
+    <p class="text-sm uppercase tracking-[0.28em] text-blue-100">Ringkasan hari ini</p>
+    <h2 class="mt-3 text-2xl font-bold md:text-3xl">Selamat datang di Cashflow Harian</h2>
+    <p class="mt-2 max-w-2xl text-sm text-blue-100 md:text-base">Pantau pemasukan, pengeluaran, dan saldo harian dengan antarmuka yang bersih, cepat, dan responsive.</p>
+  </div>
+
+  <div id="dashboard-summary" class="grid gap-4 md:grid-cols-2 xl:grid-cols-4"></div>
+
+  <div class="grid gap-6 xl:grid-cols-[1.1fr_0.9fr]">
+    <article class="rounded-3xl border border-slate-200 bg-white p-5 shadow-sm md:p-6">
+      <div class="flex items-center justify-between">
+        <div>
+          <p class="text-sm font-semibold text-slate-500">Grafik Cashflow</p>
+          <h3 class="mt-1 text-xl font-bold text-slate-950">Tren 7 hari terakhir</h3>
+        </div>
+        <span class="rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-700">Live demo</span>
+      </div>
+      <div id="chart-bars" class="mt-6 flex h-48 items-end gap-3"></div>
+    </article>
+
+    <article class="rounded-3xl border border-slate-200 bg-white p-5 shadow-sm md:p-6">
+      <div class="flex items-center justify-between">
+        <div>
+          <p class="text-sm font-semibold text-slate-500">Aksi cepat</p>
+          <h3 class="mt-1 text-xl font-bold text-slate-950">Lanjutkan kerja</h3>
+        </div>
+      </div>
+      <div class="mt-5 space-y-3">
+        <button id="quick-add" class="w-full rounded-2xl border border-slate-200 bg-slate-50 p-4 text-left transition hover:bg-blue-50 hover:text-blue-700">➕ Tambah transaksi baru</button>
+        <button id="quick-report" class="w-full rounded-2xl border border-slate-200 bg-slate-50 p-4 text-left transition hover:bg-emerald-50 hover:text-emerald-700">📑 Lihat laporan mingguan</button>
+      </div>
+    </article>
+  </div>
+
+  <article class="rounded-3xl border border-slate-200 bg-white p-5 shadow-sm md:p-6">
+    <div class="flex items-center justify-between gap-3">
+      <div>
+        <p class="text-sm font-semibold text-slate-500">Transaksi terbaru</p>
+        <h3 class="mt-1 text-xl font-bold text-slate-950">Aktivitas cashflow</h3>
+      </div>
+      <button class="rounded-2xl border border-slate-200 bg-white px-4 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50" type="button" onclick="loadPage('transaksi')">Lihat semua</button>
+    </div>
+    <div class="mt-5 overflow-x-auto rounded-3xl border border-slate-200">
+      <table class="min-w-full text-left text-sm">
+        <thead class="bg-slate-50 text-xs uppercase tracking-wide text-slate-500">
+          <tr>
+            <th class="px-4 py-3">Tanggal</th>
+            <th class="px-4 py-3">Kategori</th>
+            <th class="px-4 py-3">Deskripsi</th>
+            <th class="px-4 py-3">Jenis</th>
+            <th class="px-4 py-3">Nominal</th>
+          </tr>
+        </thead>
+        <tbody id="recent-transactions" class="divide-y divide-slate-100"></tbody>
+      </table>
+    </div>
+  </article>
+</section>
